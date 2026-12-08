@@ -37,7 +37,7 @@ func shouldReplace(subject int, object int, part string) bool {
 	return false
 }
 
-func Day01(input []string, part string) (int, error) {
+func Day01(input []string, part string) (string, error) {
 	counts := map[string]int{}
 
 	for _, line := range input {
@@ -89,16 +89,17 @@ func Day01(input []string, part string) (int, error) {
 	var error error
 	numbers[0], error = strconv.Atoi(three[0].key)
 	if error != nil {
-		return 0, error
+		return "", error
 	}
 	numbers[1], error = strconv.Atoi(three[1].key)
 	if error != nil {
-		return 0, error
+		return "", error
 	}
 	numbers[2], error = strconv.Atoi(three[2].key)
 	if error != nil {
-		return 0, error
+		return "", error
 	}
 	product := numbers[0] * numbers[1] * numbers[2]
-	return product, nil
+	solution := strconv.Itoa(product)
+	return solution, nil
 }

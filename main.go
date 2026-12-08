@@ -7,6 +7,7 @@ import (
 	"strconv"
 
 	"github.com/mendahu/aoc-2026/solutions/day_01"
+	"github.com/mendahu/aoc-2026/solutions/day_02"
 	"github.com/mendahu/aoc-2026/utilities"
 )
 
@@ -45,14 +46,16 @@ func main() {
 	if error != nil {
 		fmt.Println(error)
 	}
+	result := ""
 	switch dayInt {
 	case 1:
-		day_01.Day01(input, part)
+		result, error = day_01.Day01(input, part)
+	case 2:
+		result, error = day_02.Day02(input, part)
 	default:
 		fmt.Println(errors.New("invalid day property. No solution implemented for this day."))
 		os.Exit(1)
 	}
-	result, error := day_01.Day01(input, part)
 	if error != nil {
 		fmt.Println(error)
 		os.Exit(1)
